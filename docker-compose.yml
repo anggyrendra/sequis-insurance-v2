@@ -1,0 +1,71 @@
+services:
+  # -------------------------------------------------------------------------
+  # PostgreSQL - the only stateful component
+  # -------------------------------------------------------------------------
+  db:
+    image: postgres:15-alpine
+    container_name: sequis-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sequis_insurance}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-sequis_insurance}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # -------------------------------------------------------------------------
+  # The API (also serves the dashboard UI from wwwroot)
+  # -------------------------------------------------------------------------
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sequis-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ASPNETCORE_URLS: http://+:8080
+
+      # Connection string points at the compose service name, not localhost.
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=${POSTGRES_DB:-sequis_insurance};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}"
+
+      # A signing key of at least 32 characters is mandatory: the API refuses to start otherwise.
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?JWT_SIGNING_KEY is required and must be at least 32 characters}
+      Jwt__Issuer: ${JWT_ISSUER:-sequis-insurance-api}
+      Jwt__Audience: ${JWT_AUDIENCE:-sequis-insurance-client}
+      Jwt__AccessTokenMinutes: ${JWT_ACCESS_TOKEN_MINUTES:-15}
+      Jwt__RefreshTokenDays: ${JWT_REFRESH_TOKEN_DAYS:-7}
+
+      # Migrations run automatically on startup in this container setup.
+      Database__MigrateOnStartup: "true"
+      Database__EnsureDatabaseCreated: "true"
+
+      Seeding__Enabled: ${SEEDING_ENABLED:-true}
+      Seeding__AdminUsername: ${SEED_ADMIN_USERNAME:-admin}
+      Seeding__AdminPassword: ${SEED_ADMIN_PASSWORD:-Admin123!}
+      Seeding__DemoData: ${SEED_DEMO_DATA:-true}
+
+      Swagger__Enabled: ${SWAGGER_ENABLED:-true}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  pgdata:
+    driver: local

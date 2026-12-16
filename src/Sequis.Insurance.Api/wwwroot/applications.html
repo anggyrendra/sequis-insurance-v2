@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Applications · Sequis Insurance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a56db'/><text x='16' y='23' font-family='Inter,Arial' font-size='18' font-weight='700' fill='white' text-anchor='middle'>S</text></svg>" />
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Applications</h1>
+          <p class="page-subtitle">
+            Create, update and delete insurance applications. New applications always start in
+            <strong>Submitted</strong>; status can only move forward through the workflow.
+          </p>
+        </div>
+        <div class="row">
+          <a class="btn btn-ghost btn-sm" href="/index.html">Public dashboard</a>
+          <button type="button" class="btn btn-primary btn-sm" id="newBtn">+ New application</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">All applications</h2>
+            <p class="text-sm text-muted" id="tableMeta">Loading…</p>
+          </div>
+          <div class="toolbar">
+            <div class="field" style="min-width:220px">
+              <label class="label" for="search">Search</label>
+              <input class="input" id="search" type="search" placeholder="Number, customer or product" />
+            </div>
+            <div class="field">
+              <label class="label" for="statusFilter">Status</label>
+              <select class="select" id="statusFilter">
+                <option value="">All statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Underwriting">Underwriting</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="pageSize">Rows</label>
+              <select class="select" id="pageSize">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Application Number</th>
+                <th scope="col">Customer Name</th>
+                <th scope="col">Product Code</th>
+                <th scope="col" style="text-align:right">Premium</th>
+                <th scope="col">Status</th>
+                <th scope="col">
+                  <button type="button" class="sort-btn is-active" id="sortBtn" aria-label="Sort by created date">
+                    Created Date <span class="arrow" id="sortArrow">↓</span>
+                  </button>
+                </th>
+                <th scope="col" style="text-align:right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div id="tableState" class="hidden"></div>
+
+        <div class="pager" id="pager">
+          <p class="pager-info" id="pagerInfo">—</p>
+          <div class="pager-controls" id="pagerControls"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/applications.js"></script>
+</body>
+</html>

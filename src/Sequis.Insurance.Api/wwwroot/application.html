@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Application detail · Sequis Insurance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a56db'/><text x='16' y='23' font-family='Inter,Arial' font-size='18' font-weight='700' fill='white' text-anchor='middle'>S</text></svg>" />
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <p class="text-sm text-muted" style="margin-bottom:6px">
+            <a href="/applications.html">← Back to applications</a>
+          </p>
+          <h1 class="page-title" id="title">Application</h1>
+          <p class="page-subtitle" id="subtitle">Loading application…</p>
+        </div>
+        <div class="row" id="headActions"></div>
+      </div>
+
+      <div id="pageState"></div>
+
+      <div class="detail-grid hidden" id="content">
+        <!-- Left column -->
+        <div>
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Application details</h2>
+              <span id="statusBadge"></span>
+            </div>
+            <div class="card-body">
+              <dl class="kv" id="details"></dl>
+            </div>
+          </section>
+
+          <section class="card mt-24">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Supporting images</h2>
+                <p class="text-sm text-muted" id="imagesMeta">Loading…</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="refreshImages">↻ Refresh</button>
+            </div>
+            <div class="card-body">
+              <div class="dropzone" id="dropzone" tabindex="0" role="button"
+                   aria-label="Upload supporting image">
+                <p class="dropzone-title">Drop an image here, or click to browse</p>
+                <p class="dropzone-hint">JPG, JPEG or PNG · maximum 5 MB · validated by file signature</p>
+                <input type="file" id="fileInput" accept="image/jpeg,image/png" class="hidden" />
+                <div class="upload-progress hidden" id="uploadProgress"><span></span></div>
+              </div>
+
+              <div id="imagesState" class="hidden"></div>
+              <div class="image-grid mt-16" id="imageGrid"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right column -->
+        <div>
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Workflow</h2>
+            </div>
+            <div class="card-body">
+              <ul class="timeline" id="timeline"></ul>
+              <div id="transitionActions" class="mt-16"></div>
+            </div>
+          </section>
+
+          <section class="card mt-24">
+            <div class="card-head">
+              <h2 class="card-title">Danger zone</h2>
+            </div>
+            <div class="card-body">
+              <p class="text-sm text-muted">
+                Deleting an application also deletes its stored images. This cannot be undone.
+              </p>
+              <button type="button" class="btn btn-danger btn-block mt-16" id="deleteBtn">
+                Delete application
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/application.js"></script>
+</body>
+</html>

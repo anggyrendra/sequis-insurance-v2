@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · Sequis Insurance</title>
+  <meta name="description" content="Public dashboard for insurance applications: live summary counts, filtering, sorting and pagination." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a56db'/><text x='16' y='23' font-family='Inter,Arial' font-size='18' font-weight='700' fill='white' text-anchor='middle'>S</text></svg>" />
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Insurance Application Dashboard</h1>
+          <p class="page-subtitle">
+            Public, read-only overview of every insurance application in the system. Counts and
+            rows are read live from <code>GET /api/dashboard/summary</code> and
+            <code>GET /api/dashboard/applications</code> — no data is hardcoded.
+          </p>
+        </div>
+        <div class="row">
+          <span class="text-sm text-muted" id="lastUpdated">—</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn">
+            <span id="refreshIcon">↻</span> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary cards -->
+      <section class="stat-grid" id="summaryGrid" aria-label="Application summary">
+        <article class="stat is-total">
+          <p class="stat-label"><span class="dot"></span>Total</p>
+          <p class="stat-value" data-stat="total"><span class="skeleton sk-line" style="width:56px;height:26px"></span></p>
+          <p class="stat-meta">All applications</p>
+        </article>
+        <article class="stat is-submitted">
+          <p class="stat-label"><span class="dot"></span>Submitted</p>
+          <p class="stat-value" data-stat="submitted"><span class="skeleton sk-line" style="width:40px;height:26px"></span></p>
+          <p class="stat-meta">Awaiting review</p>
+        </article>
+        <article class="stat is-underwriting">
+          <p class="stat-label"><span class="dot"></span>Underwriting</p>
+          <p class="stat-value" data-stat="underwriting"><span class="skeleton sk-line" style="width:40px;height:26px"></span></p>
+          <p class="stat-meta">In assessment</p>
+        </article>
+        <article class="stat is-approved">
+          <p class="stat-label"><span class="dot"></span>Approved</p>
+          <p class="stat-value" data-stat="approved"><span class="skeleton sk-line" style="width:40px;height:26px"></span></p>
+          <p class="stat-meta">Policy issued</p>
+        </article>
+        <article class="stat is-rejected">
+          <p class="stat-label"><span class="dot"></span>Rejected</p>
+          <p class="stat-value" data-stat="rejected"><span class="skeleton sk-line" style="width:40px;height:26px"></span></p>
+          <p class="stat-meta">Closed, not approved</p>
+        </article>
+      </section>
+
+      <!-- Applications table -->
+      <section class="card" aria-label="Applications">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Applications</h2>
+            <p class="text-sm text-muted" id="tableMeta">Loading…</p>
+          </div>
+          <div class="toolbar">
+            <div class="field">
+              <label class="label" for="statusFilter">Status</label>
+              <select class="select" id="statusFilter">
+                <option value="">All statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Underwriting">Underwriting</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="pageSize">Rows per page</label>
+              <select class="select" id="pageSize">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Application Number</th>
+                <th scope="col">Customer Name</th>
+                <th scope="col">Product Code</th>
+                <th scope="col" style="text-align:right">Premium</th>
+                <th scope="col">Status</th>
+                <th scope="col">
+                  <button type="button" class="sort-btn" id="sortBtn" aria-label="Sort by created date">
+                    Created Date <span class="arrow" id="sortArrow">↓</span>
+                  </button>
+                </th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div id="tableState" class="hidden"></div>
+
+        <div class="pager" id="pager">
+          <p class="pager-info" id="pagerInfo">—</p>
+          <div class="pager-controls" id="pagerControls"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · Sequis Insurance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a56db'/><text x='16' y='23' font-family='Inter,Arial' font-size='18' font-weight='700' fill='white' text-anchor='middle'>S</text></svg>" />
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+  <div class="auth-layout">
+    <aside class="auth-aside">
+      <a class="brand" href="/index.html" style="color:#fff">
+        <span class="brand-mark" style="background:rgba(255,255,255,.16);box-shadow:none">S</span>
+        <span>Sequis Insurance<span class="brand-sub" style="color:rgba(255,255,255,.6)">Application Management</span></span>
+      </a>
+
+      <div>
+        <h1>Manage insurance applications end to end.</h1>
+        <p>
+          A secure REST API and dashboard for submitting applications, moving them through
+          underwriting, and attaching supporting documents.
+        </p>
+        <ul class="auth-points">
+          <li><span class="tick">✓</span><span>JWT access tokens with rotating refresh tokens</span></li>
+          <li><span class="tick">✓</span><span>Enforced status transitions: Submitted → Underwriting → Approved / Rejected</span></li>
+          <li><span class="tick">✓</span><span>Image uploads validated by magic bytes and stored in PostgreSQL</span></li>
+          <li><span class="tick">✓</span><span>Public dashboard — no sign-in needed to view the overview</span></li>
+        </ul>
+      </div>
+
+      <p style="font-size:12.5px;color:rgba(255,255,255,.6)">
+        ASP.NET Core 8 · EF Core · PostgreSQL · OpenAPI 3
+      </p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab is-active" id="tabLogin" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <h2 class="page-title" style="font-size:22px" id="formTitle">Welcome back</h2>
+        <p class="text-sm text-muted" style="margin-top:6px" id="formSubtitle">
+          Sign in to manage applications and upload documents.
+        </p>
+
+        <div id="formAlert" class="alert alert-error hidden mt-16" role="alert"></div>
+
+        <!-- Sign in -->
+        <form class="auth-form mt-24" id="loginForm" novalidate>
+          <div class="field">
+            <label class="label" for="loginUsername">Username</label>
+            <input class="input" id="loginUsername" name="username" type="text" autocomplete="username"
+                   placeholder="admin" required />
+          </div>
+          <div class="field">
+            <label class="label" for="loginPassword">Password</label>
+            <input class="input" id="loginPassword" name="password" type="password"
+                   autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">Sign in</button>
+        </form>
+
+        <!-- Register -->
+        <form class="auth-form mt-24 hidden" id="registerForm" novalidate>
+          <div class="field">
+            <label class="label" for="registerUsername">Username <span class="req">*</span></label>
+            <input class="input" id="registerUsername" name="username" type="text" autocomplete="username"
+                   placeholder="jane.doe" required />
+            <p class="hint">3–50 characters. Letters, digits, dot, underscore or hyphen.</p>
+            <p class="field-error hidden" id="registerUsernameError"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="registerPassword">Password <span class="req">*</span></label>
+            <input class="input" id="registerPassword" name="password" type="password"
+                   autocomplete="new-password" placeholder="At least 8 characters" required />
+            <p class="hint">Minimum 8 characters, including at least one letter and one digit.</p>
+            <p class="field-error hidden" id="registerPasswordError"></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="registerSubmit">Create account</button>
+        </form>
+
+        <div class="demo-box">
+          <strong style="color:var(--ink-800)">Reviewer account</strong><br />
+          Username <code>admin</code> · Password <code>Admin123!</code>
+          <button type="button" class="btn btn-subtle btn-sm" id="fillDemo" style="margin-left:8px">Use</button>
+        </div>
+
+        <p class="auth-foot">
+          Just browsing? <a href="/index.html">Open the public dashboard</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
