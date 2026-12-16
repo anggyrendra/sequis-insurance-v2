@@ -20,6 +20,7 @@ browser dashboard UI, and a test suite of **394 automated tests** (268 unit + 12
 - [Status transition rules](#status-transition-rules)
 - [Image upload rules](#image-upload-rules)
 - [Dashboard UI](#dashboard-ui)
+- [API examples](docs/api-examples.md)
 - [Running the tests](#running-the-tests)
 - [Project structure](#project-structure)
 - [Design decisions](#design-decisions)
@@ -329,7 +330,8 @@ sequis-insurance/
 Dependencies point inwards only: `Api → Infrastructure → Application → Domain`. The domain layer has
 no framework references, which is what keeps the business rules testable without a database or a web
 host. See [docs/architecture.md](docs/architecture.md) for the full diagram and the reasoning behind
-each decision.
+each decision, and [docs/api-examples.md](docs/api-examples.md) for request/response pairs covering
+every endpoint.
 
 ---
 
